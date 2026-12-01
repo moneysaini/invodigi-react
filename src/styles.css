@@ -1,0 +1,1537 @@
+/* =====================================================================
+   InvoDigi (React version) – styles for every page
+   ===================================================================== */
+
+/* ===== Colours (blue & white theme) ===== */
+:root {
+  --blue: #1e4f9c;        /* main brand blue (same as the PDF) */
+  --blue-dark: #163b75;   /* hover state */
+  --blue-light: #eef3fa;  /* page background, light fills */
+  --border: #d6e0ee;      /* input and table borders */
+  --text: #1f2933;        /* main text */
+  --muted: #6b7a90;       /* labels, secondary text */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--blue-light);
+  color: var(--text);
+  /* Each device's own system font (Mac, Windows, Android), then fallbacks */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* ===== Page area under the top menu ===== */
+.page {
+  width: 960px;
+  margin: 0 auto;
+  padding: 32px 0 0;
+}
+
+/* Page title row: title + subtitle (left), buttons (right) */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* "← All invoices" link above a page title */
+.back-link {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== White cards: the invoice "paper", and the list cards ===== */
+.invoice,
+.card {
+  width: 100%;
+  padding: 48px;
+  background: #ffffff;
+  border-top: 6px solid var(--blue);
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(30, 79, 156, 0.08);
+}
+
+/* ===== Form fields ===== */
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: #ffffff;
+}
+
+textarea {
+  height: 64px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(30, 79, 156, 0.12);
+}
+
+/* ===== Header: logo left, invoice title + number + date right ===== */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-placeholder {
+  width: 180px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.invoice-meta {
+  width: 260px;
+  text-align: right;
+}
+
+.invoice-title {
+  margin: 0 0 12px;
+  color: var(--blue);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Each meta row: label on the left, input on the right */
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.meta-row label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.meta-row input {
+  width: 150px;
+  text-align: right;
+}
+
+/* ===== From / Bill To (two columns) ===== */
+.parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 28px 0;
+}
+
+.section-heading {
+  margin: 0 0 4px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ===== Line items table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+thead th {
+  padding: 10px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+/* Column widths and right-aligned number columns */
+.col-qty    { width: 100px; }
+.col-rate   { width: 140px; }
+.col-amount { width: 130px; }
+.col-action { width: 44px; text-align: center; }
+
+.col-qty,
+.col-rate,
+.col-amount {
+  text-align: right !important;
+}
+
+.item-qty,
+.item-rate {
+  text-align: right;
+}
+
+.item-amount {
+  font-weight: 600;
+}
+
+/* ===== Buttons ===== */
+button {
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Small round "×" button at the end of each row */
+.remove-row {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.remove-row:hover {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+/* Hide the browser's up/down arrows on number boxes */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Outline blue button (+ Add Row, + Add Client) */
+.button-outline {
+  padding: 8px 16px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--blue);
+}
+
+.button-outline:hover {
+  background: var(--blue-light);
+}
+
+#add-row {
+  margin-top: 12px;
+}
+
+/* Solid blue button (Save Client) */
+.button-solid {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.button-solid:hover {
+  background: var(--blue-dark);
+}
+
+/* Solid blue button */
+#download-pdf {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#download-pdf:hover {
+  background: var(--blue-dark);
+}
+
+/* ===== Totals (right side) ===== */
+.totals {
+  width: 320px;
+  margin: 28px 0 0 auto;
+}
+
+.totals-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+}
+
+.totals-row label {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.totals-row select {
+  width: 90px;
+}
+
+.grand-total {
+  margin-top: 6px;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ===== Logo upload ===== */
+/* The dashed box is a <label>, so clicking it opens the file picker */
+.logo-placeholder {
+  margin: 0;
+  cursor: pointer;
+}
+
+.logo-placeholder:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Once a logo is uploaded, hide the dashed border */
+.logo-placeholder.has-logo {
+  border: none;
+  justify-content: flex-start;
+}
+
+.logo-placeholder img {
+  max-width: 180px;
+  max-height: 80px;
+}
+
+#logo-file {
+  display: none;
+}
+
+/* Small grey text button (Remove logo, Clear saved details) */
+.text-button {
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.text-button:hover {
+  color: var(--blue);
+}
+
+/* ===== Top menu (same on every page) ===== */
+/* White bar across the top: brand (left), Invoices / Clients (middle), country + New Invoice (right) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 6px rgba(30, 79, 156, 0.06);
+}
+
+.navbar-inner {
+  width: 960px;
+  height: 64px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Brand: blue "T" square + name + tagline */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Logo icon (public/logo-icon.svg) */
+.brand-mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+.brand-name {
+  display: block;
+  color: var(--blue);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Invoices / Clients links; the current page is blue with a blue line under it */
+.nav-links {
+  display: flex;
+  align-self: stretch;
+  gap: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--blue);
+}
+
+.nav-link.active {
+  border-bottom-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Small grey count bubble, e.g. "Invoices 3" */
+.nav-count {
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.nav-count:empty {
+  display: none;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/* "+ New Invoice" link styled as a button */
+a.button-solid {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* ===== Payment details (left) and notes (right) ===== */
+.extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* BSB and account number side by side */
+.bank-grid {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0 12px;
+}
+
+#notes {
+  height: 108px;
+}
+
+/* ===== Bottom action bar ===== */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* "Saved in this browser" note, with the Clear link on the line below */
+.saved-hint {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ===== Validation errors ===== */
+input.invalid,
+textarea.invalid,
+select.invalid {
+  border-color: #c0392b;
+}
+
+input.invalid:focus,
+textarea.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+}
+
+/* Red message shown under a field */
+.field-error {
+  margin-top: 4px;
+  color: #c0392b;
+  font-size: 12px;
+}
+
+/* Header fields (invoice no., dates): message lines up on the right */
+.invoice-meta .field-error {
+  text-align: right;
+}
+
+/* Download button with the "please fix" message beside it */
+.actions-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.error-summary {
+  color: #c0392b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ===== Invoices page: summary cards ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  margin: 6px 0 2px;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.stat-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-overdue { border-left-color: #c0392b; }
+.stat-paid    { border-left-color: #1e8449; }
+
+/* ===== Invoices page: list ===== */
+.list-card {
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+/* All invoices / Outstanding / Paid switch */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #eef2f8;
+}
+
+.segment {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.segment:hover {
+  color: var(--blue);
+}
+
+.segment.active {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(30, 79, 156, 0.15);
+  color: var(--blue);
+}
+
+#invoice-search {
+  width: 280px;
+}
+
+/* Clickable "Date ▼" heading */
+.sort-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+/* Year row with that year's total */
+.year-row td {
+  background: #f5f8fc;
+  font-weight: 700;
+}
+
+/* Clicking an invoice row opens it */
+.invoice-row {
+  cursor: pointer;
+}
+
+.invoice-row:hover td {
+  background: #fafcff;
+}
+
+.invoice-number {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* Paid / Outstanding / Overdue labels */
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-paid        { background: #e7f6ec; color: #1e8449; }
+.status-outstanding { background: #fff4e0; color: #a0640c; }
+.status-overdue     { background: #fdecea; color: #c0392b; }
+
+/* "⋮" button and its pop-up menu */
+.row-menu-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.row-menu-button:hover {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.row-menu {
+  position: absolute;
+  z-index: 30;
+  min-width: 190px;
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(30, 79, 156, 0.15);
+}
+
+.row-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.row-menu button:hover {
+  background: var(--blue-light);
+}
+
+.row-menu button.danger {
+  color: #c0392b;
+}
+
+.list-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ===== Clients page ===== */
+
+/* Add / Edit client form (light panel) */
+.client-form {
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f8fafd;
+}
+
+.client-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+}
+
+.client-form-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Address shown small under the client name in the list */
+.client-address {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.client-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Small blue text buttons in the list (Use, Edit) */
+.link-button {
+  padding: 4px 6px;
+  border: none;
+  background: none;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.clients-empty {
+  margin: 0;
+  padding: 32px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ===== Bill To: saved client picker ===== */
+.saved-clients {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 4px;
+}
+
+.saved-clients select {
+  flex: 1;
+}
+
+.saved-clients .text-button {
+  white-space: nowrap;
+}
+
+.client-status {
+  color: #1e8449;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ===== Footer (every page) ===== */
+/* Centred copyright line. It always sits at the bottom of the window,
+   even when a page is nearly empty (see the body / .page rules below). */
+.site-footer {
+  width: 960px;
+  margin: 40px auto 0;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Small grey text button; turns red on hover because it deletes data */
+/* Link inside an empty-list message, e.g. "Create your first invoice" */
+.clients-empty a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.clients-empty a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Settings page ===== */
+.settings-card {
+  margin-bottom: 20px;
+  padding: 28px 32px;
+}
+
+.settings-heading {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.settings-text {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* "What's saved" list: label (left), value (right) */
+.data-list {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-row dt {
+  color: var(--text);
+}
+
+.data-row dd {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Danger zone: red top strip and border */
+.danger-zone {
+  border: 1px solid #f1c6c0;
+  border-top: 6px solid #c0392b;
+}
+
+.danger-zone .settings-heading {
+  color: #c0392b;
+}
+
+.danger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.danger-row .settings-text {
+  margin: 0;
+}
+
+/* Solid red button for actions that delete data */
+.button-danger {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 4px;
+  background: #c0392b;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button-danger:hover {
+  background: #a93226;
+}
+
+/* Push the footer to the bottom: the page area grows to fill any spare height */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  flex: 1 0 auto;
+}
+
+.site-footer a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* "Save" sits next to "Download Invoice", same height */
+#save-invoice {
+  padding: 11px 24px;
+  font-weight: 600;
+}
+
+/* Keep the button text on one line */
+#download-pdf {
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   React version: small additions
+   ===================================================================== */
+
+/* React renders inside <div id="root">: it takes over the body's column layout
+   so the footer still sits at the bottom of the window */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* "⋮" menu opens just under its button, lined up on the right */
+.row-menu-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.row-menu-wrapper .row-menu {
+  top: 32px;
+  right: 0;
+}
+
+/* The invoice title is an <h2> here (the page title above is the <h1>) */
+.invoice-title {
+  line-height: 1.2;
+}
+
+/* ===== Invoice page: invoice (left) + settings panel (right) ===== */
+.page-wide {
+  width: 1240px;
+}
+
+.invoice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Light grey panel; stays in view while scrolling the invoice */
+.side-panel {
+  position: sticky;
+  top: 84px;
+  padding: 8px 20px 20px;
+  border-radius: 6px;
+  background: #f1f3f6;
+}
+
+/* TAX / DISCOUNT / CURRENCY with a dark line under them */
+.side-heading {
+  margin: 16px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #2b3340;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Label on the left, dropdown / box on the right */
+.side-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.side-row label {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.side-panel select,
+.side-panel input {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.side-hint {
+  margin: -2px 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.side-error {
+  margin: -6px 0 10px 84px;
+}
+
+/* Box with a unit inside it: "$ [ 50 ]" or "[ 10 ] %" */
+.input-with-unit {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-unit .unit {
+  position: absolute;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.input-with-unit .unit:first-child {
+  left: 12px;
+}
+
+.input-with-unit .unit:last-child {
+  right: 12px;
+}
+
+.input-with-unit .unit:first-child + input {
+  padding-left: 26px;
+}
+
+/* Currency: code (left), symbol and flag (right); the real dropdown is invisible on top */
+.currency-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 16px 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.currency-box:hover,
+.currency-box:focus-within {
+  border-color: var(--blue);
+}
+
+.currency-code-text {
+  flex: 1;
+  font-size: 14px;
+}
+
+.currency-symbol {
+  font-size: 22px;
+}
+
+.currency-flag {
+  width: 48px;
+  height: 32px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.currency-box select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* HSN / SAC code column (Indian rupee invoices only) */
+.col-hsn {
+  width: 120px;
+}
+
+/* GST % column (tax type "Per Item") */
+.col-tax {
+  width: 90px;
+}
+
+.item-tax {
+  text-align: right;
+}
+
+/* Small grey currency code after an amount when invoices use different currencies */
+.currency-code {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =====================================================================
+   Responsive layout (tablets and phones)
+   Desktop (wider than 1000px) looks exactly the same as before.
+   ===================================================================== */
+
+/* ----- Up to 1272px wide: the invoice page (invoice + panel) uses the screen width ----- */
+@media (max-width: 1272px) {
+  .page-wide {
+    width: auto;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+/* ----- Up to 1000px wide: content uses the screen width instead of a fixed 960px ----- */
+@media (max-width: 1000px) {
+  /* Settings panel moves above the invoice */
+  .invoice-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    position: static;
+    order: -1;
+  }
+
+  .page,
+  .navbar-inner {
+    width: auto;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .site-footer {
+    width: auto;
+    margin: 40px 16px 0;
+  }
+}
+
+/* ----- Up to 900px wide: the top menu wraps onto two lines ----- */
+@media (max-width: 900px) {
+  .navbar-inner {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-top: 10px;
+  }
+
+  /* Invoices / Clients / Settings move to their own line under the brand */
+  .nav-links {
+    order: 3;
+    width: 100%;
+    height: 44px;
+  }
+
+  .nav-link:first-child {
+    padding-left: 0;
+  }
+}
+
+/* ----- Up to 720px wide: phone layout ----- */
+@media (max-width: 720px) {
+  /* 16px text in boxes stops iPhones zooming in when a box is tapped */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Top menu: hide the tagline, smaller button */
+  .brand-tagline {
+    display: none;
+  }
+
+  .navbar-right .button-solid {
+    padding: 8px 12px;
+  }
+
+  .page {
+    padding-top: 20px;
+  }
+
+  /* Page title and its button stack */
+  .page-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .page-title {
+    font-size: 21px;
+  }
+
+  /* Less padding inside the white cards */
+  .invoice,
+  .card,
+  .settings-card {
+    padding: 20px 16px;
+  }
+
+  .list-card {
+    padding: 16px;
+  }
+
+  /* ----- Invoices page ----- */
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 12px 16px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  /* Filter buttons share the full width */
+  .segmented {
+    display: flex;
+  }
+
+  .segment {
+    flex: 1;
+    padding: 8px 4px;
+  }
+
+  #invoice-search {
+    width: 100%;
+  }
+
+  /* ----- Create / Edit Invoice page ----- */
+  /* Logo on top, then the invoice title, number and dates */
+  .invoice-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .invoice-meta {
+    width: 100%;
+    text-align: left;
+  }
+
+  .meta-row {
+    justify-content: space-between;
+  }
+
+  .meta-row input {
+    width: 60%;
+  }
+
+  .invoice-meta .field-error {
+    text-align: right;
+  }
+
+  /* From / Bill To and Payment / Notes: one column */
+  .parties,
+  .extra {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .saved-clients {
+    flex-wrap: wrap;
+  }
+
+  .totals {
+    width: 100%;
+  }
+
+  /* Bottom bar: note on top, buttons underneath */
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .actions-right {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .error-summary {
+    width: 100%;
+    white-space: normal;
+  }
+
+  #save-invoice,
+  #download-pdf {
+    flex: 1;
+  }
+
+  /* ----- Clients page ----- */
+  .client-form {
+    padding: 16px;
+  }
+
+  .client-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ----- Settings page ----- */
+  .data-row {
+    gap: 16px;
+  }
+
+  .data-row dd {
+    text-align: right;
+  }
+
+  .danger-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  /* ===== Tables become stacked cards ===== */
+  /* Every table part is shown as a plain block, then each row is laid out with a grid */
+  .items-table,
+  .items-table tbody,
+  .invoice-list,
+  .invoice-list tbody,
+  .client-list,
+  .client-list tbody {
+    display: block;
+  }
+
+  .items-table thead,
+  .client-list thead {
+    display: none;
+  }
+
+  .items-table td,
+  .invoice-list td,
+  .client-list td {
+    width: auto;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  /* Small grey label taken from the cell's data-label, e.g. "Rate" */
+  .items-table td[data-label]::before,
+  .invoice-list td[data-label]::before,
+  .client-list td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* --- Line items: description on top; rate, quantity, amount, × underneath --- */
+  .items-table .item-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 32px;
+    gap: 8px;
+    align-items: end;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .items-table td[data-label]::before {
+    display: block;
+    margin-bottom: 4px;
+    text-align: left;
+  }
+
+  .items-table .col-service,
+  .items-table .col-hsn,
+  .items-table .col-tax {
+    grid-column: 1 / -1;
+  }
+
+  /* Amount text lines up with the bottom of the boxes beside it */
+  .items-table .col-amount {
+    padding-bottom: 9px;
+  }
+
+  .items-table .col-action {
+    padding-bottom: 4px;
+  }
+
+  /* --- Invoice list: only the "Date ▼" sort button stays in the blue heading bar --- */
+  .invoice-list thead,
+  .invoice-list thead tr {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .invoice-list thead {
+    border-radius: 4px;
+    background: var(--blue);
+  }
+
+  .invoice-list thead th {
+    display: none;
+  }
+
+  .invoice-list thead th.col-date {
+    display: block;
+  }
+
+  /* Year line: year on the left, its total on the right */
+  .invoice-list .year-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #f5f8fc;
+    font-weight: 700;
+  }
+
+  .invoice-list .year-row td:empty {
+    display: none;
+  }
+
+  /* One card per invoice:
+       INV0001        $1,100.00   ⋮
+       Client name    Outstanding
+       Date 01/12/26  Due 15/12/26          */
+  .invoice-list .invoice-row {
+    display: grid;
+    grid-template-columns: 1fr auto 32px;
+    grid-template-areas:
+      "number amount action"
+      "client status action"
+      "date   due    action";
+    gap: 4px 12px;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .invoice-list .invoice-row:hover td {
+    background: none;
+  }
+
+  .invoice-list .invoice-row:hover {
+    background: #fafcff;
+  }
+
+  .invoice-list .invoice-number { grid-area: number; }
+  .invoice-list .col-client     { grid-area: client; }
+  .invoice-list .col-date       { grid-area: date; color: var(--muted); font-size: 12px; }
+  .invoice-list .col-due        { grid-area: due; color: var(--muted); font-size: 12px; text-align: right; }
+  .invoice-list .col-status     { grid-area: status; text-align: right; }
+  .invoice-list .col-amount     { grid-area: amount; font-weight: 700; }
+  .invoice-list .col-action     { grid-area: action; align-self: start; }
+
+  .invoice-list td[data-label]::before {
+    margin-right: 4px;
+  }
+
+  /* --- Client list: name and buttons on top, details underneath --- */
+  .client-list tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .client-list td:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .client-list .client-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .client-list td[data-label] {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+
+  .client-list td[data-label]::before {
+    display: inline-block;
+    width: 84px;
+  }
+}
